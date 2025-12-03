@@ -6,26 +6,183 @@
     <title>Moore Web Services | Custom Website Creation</title>
     <meta name="description" content="Professional website creation services by Jassiem Moore. Build your dream site – fast, affordable, and powerful. Linked to The Messiah brand.">
     <style>
-        body {font-family: Arial, sans-serif; margin: 0; padding: 0; background: #121212; color: #fff;}
-        header {background: #1f1f1f; padding: 40px; text-align: center; border-bottom: 1px solid #333;}
-        header h1 {margin: 0; font-size: 3em; color: #d2b48c;}
-        nav {background: #1f1f1f; padding: 15px; text-align: center; border-bottom: 1px solid #333;}
-        nav a {color: #fff; margin: 0 20px; text-decoration: none; font-weight: bold; font-size: 1.2em;}
-        nav a:hover {color: #d2b48c;}
-        .hero {background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://via.placeholder.com/1600x900/000/fff?text=BUILD+YOUR+SITE') center/cover; padding: 140px 20px; text-align: center;}
-        .hero h2 {font-size: 4em; color: #d2b48c; margin: 0;}
-        .hero p {font-size: 1.5em; margin: 20px 0;}
-        .section {padding: 60px 20px; text-align: center; background: #181818; border-bottom: 1px solid #333;}
-        .section h2 {color: #d2b48c; font-size: 2.5em;}
-        .services {display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;}
-        .service-card {background: #242424; border: 1px solid #333; border-radius: 12px; width: 300px; padding: 30px; box-shadow: 0 6px 16px rgba(0,0,0,0.4);}
-        .service-card h3 {color: #d2b48c; margin: 15px 0;}
-        .service-card a {background: #d2b48c; color: #000; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block; margin-top: 20px;}
-        .service-card a:hover {background: #b89b77;}
-        .messiah-link {background: #d2b48c; color: #000; padding: 20px; margin: 40px auto; border-radius: 12px; max-width: 900px; font-size: 1.4em; font-weight: bold;}
-        .messiah-link a {color: #000; text-decoration: underline;}
-        footer {background: #1f1f1f; padding: 30px; text-align: center; border-top: 1px solid #333;}
-        footer a {color: #d2b48c; margin: 0 15px; font-weight: bold;}
+        :root {
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --accent: #1e40af;     /* inverted from #d2b48c */
+            --accent-hover: #1e3a8a;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: #f1f5f9;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            color: var(--accent);
+        }
+        header p {
+            font-size: 1.3em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #f8fafc;
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        nav a {
+            color: var(--text);
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)), 
+                        url('https://via.placeholder.com/1600x900/ffffff/1e40af?text=BUILD+YOUR+SITE') center/cover;
+            padding: 160px 20px;
+            text-align: center;
+            color: var(--text);
+        }
+        .hero h2 {
+            font-size: 4.5em;
+            color: var(--accent);
+            margin: 0;
+        }
+        .hero p {
+            font-size: 1.6em;
+            max-width: 800px;
+            margin: 25px auto;
+        }
+
+        .section {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--surface);
+        }
+        .section h2 {
+            color: var(--accent);
+            font-size: 2.8em;
+            margin-bottom: 20px;
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 320px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        .service-card h3 {
+            color: var(--accent);
+            font-size: 1.6em;
+            margin: 15px 0;
+        }
+        .service-card a {
+            background: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .service-card a:hover {
+            background: var(--accent-hover);
+        }
+
+        .messiah-link {
+            background: var(--accent);
+            color: white;
+            padding: 30px;
+            margin: 50px auto;
+            border-radius: 16px;
+            max-width: 900px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+        .messiah-link a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        footer a {
+            color: #93c5fd;
+            margin: 0 15px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: white;
+        }
+
+        /* Form styles (light mode) */
+        form input, form textarea {
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1em;
+        }
+        form button {
+            background: var(--accent);
+            color: white;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        form button:hover {
+            background: var(--accent-hover);
+        }
     </style>
 </head>
 <body>
@@ -75,7 +232,7 @@
     <section id="pricing" class="section">
         <h2>PRICING PLANS</h2>
         <p>Starting at $500 for basic sites. Custom quotes available – message me for details.</p>
-        <div class="messiah-link" style="margin-top:40px;">
+        <div class="messiah-link" style="margin-top:50px;">
             Bundle with The Messiah merch? → <a href="https://jassiemmoore.github.io/TheMessiah" target="_blank">Explore The Messiah</a>
         </div>
     </section>
@@ -83,11 +240,11 @@
     <section id="contact" class="section">
         <h2>CONTACT ME</h2>
         <p>Ready to build? Drop your details – I'll respond in 24 hours.</p>
-        <form action="https://formspree.io/f/YOUR-FORM-ID" method="POST" style="max-width:500px;margin:0 auto;">
-            <input type="text" name="name" placeholder="Your Name" required style="width:100%;padding:14px;margin:12px 0;background:#242424;border:1px solid #444;color:#fff;border-radius:8px;">
-            <input type="email" name="email" placeholder="Your Email" required style="width:100%;padding:14px;margin:12px 0;background:#242424;border:1px solid #444;color:#fff;border-radius:8px;">
-            <textarea name="message" placeholder="Describe your project" required rows="6" style="width:100%;padding:14px;margin:12px 0;background:#242424;border:1px solid #444;color:#fff;border-radius:8px;"></textarea>
-            <button type="submit" style="background:#d2b48c;color:#000;padding:14px 40px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:1.1em;">SEND REQUEST</button>
+        <form action="https://formspree.io/f/YOUR-FORM-ID" method="POST" style="max-width:560px;margin:40px auto;">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Describe your project" required rows="6"></textarea>
+            <button type="submit">SEND REQUEST</button>
         </form>
     </section>
 
